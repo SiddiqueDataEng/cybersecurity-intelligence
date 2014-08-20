@@ -1,0 +1,228 @@
+{
+  "threat_intelligence_feeds": {
+    "primary_feeds": [
+      {
+        "name": "ThreatFeed_Alpha",
+        "provider": "Commercial Threat Intelligence",
+        "feed_type": "REST API",
+        "endpoint": "https://api.threatintel-alpha.com/v1/indicators",
+        "authentication": "API_KEY",
+        "api_key_variable": "#{ALPHA_API_KEY}#",
+        "refresh_interval_hours": 4,
+        "confidence_threshold": 70.0,
+        "supported_ioc_types": ["IP", "Domain", "Hash", "URL"],
+        "is_active": true
+      },
+      {
+        "name": "ThreatFeed_Beta",
+        "provider": "Government Threat Sharing",
+        "feed_type": "STIX/TAXII",
+        "endpoint": "https://taxii.gov-threat-sharing.mil/taxii2/",
+        "authentication": "CERTIFICATE",
+        "certificate_path": "#{CERT_PATH}#",
+        "refresh_interval_hours": 2,
+        "confidence_threshold": 80.0,
+        "supported_ioc_types": ["IP", "Domain", "Hash", "Email"],
+        "is_active": true
+      },
+      {
+        "name": "ThreatFeed_Gamma",
+        "provider": "Open Source Intelligence",
+        "feed_type": "RSS/XML",
+        "endpoint": "https://feeds.osint-community.org/malware.xml",
+        "authentication": "NONE",
+        "refresh_interval_hours": 6,
+        "confidence_threshold": 60.0,
+        "supported_ioc_types": ["IP", "Domain", "Hash"],
+        "is_active": true
+      }
+    ],
+    "secondary_feeds": [
+      {
+        "name": "ThreatFeed_Delta",
+        "provider": "Industry Sharing Group",
+        "feed_type": "JSON",
+        "endpoint": "https://sharing.industry-group.org/api/threats",
+        "authentication": "OAUTH2",
+        "client_id": "#{DELTA_CLIENT_ID}#",
+        "client_secret": "#{DELTA_CLIENT_SECRET}#",
+        "refresh_interval_hours": 8,
+        "confidence_threshold": 65.0,
+        "supported_ioc_types": ["IP", "Domain", "URL", "Registry"],
+        "is_active": true
+      }
+    ]
+  },
+  "data_sources": {
+    "siem_systems": [
+      {
+        "name": "Splunk Enterprise",
+        "type": "SIEM",
+        "connection_string": "https://splunk.corp.local:8089",
+        "authentication": "TOKEN",
+        "token_variable": "#{SPLUNK_TOKEN}#",
+        "search_index": "security",
+        "batch_size": 10000,
+        "is_active": true
+      },
+      {
+        "name": "IBM QRadar",
+        "type": "SIEM",
+        "connection_string": "https://qradar.corp.local/api",
+        "authentication": "API_KEY",
+        "api_key_variable": "#{QRADAR_API_KEY}#",
+        "batch_size": 5000,
+        "is_active": true
+      },
+      {
+        "name": "Microsoft Sentinel",
+        "type": "SIEM",
+        "connection_string": "https://management.azure.com/subscriptions/{subscription-id}/resourceGroups/{resource-group}/providers/Microsoft.OperationalInsights/workspaces/{workspace-name}",
+        "authentication": "AZURE_AD",
+        "tenant_id": "#{AZURE_TENANT_ID}#",
+        "client_id": "#{AZURE_CLIENT_ID}#",
+        "client_secret": "#{AZURE_CLIENT_SECRET}#",
+        "batch_size": 15000,
+        "is_active": true
+      }
+    ],
+    "vulnerability_scanners": [
+      {
+        "name": "Tenable Nessus",
+        "type": "Vulnerability Scanner",
+        "connection_string": "https://nessus.corp.local:8834",
+        "authentication": "API_KEY",
+        "access_key": "#{NESSUS_ACCESS_KEY}#",
+        "secret_key": "#{NESSUS_SECRET_KEY}#",
+        "scan_frequency_hours": 24,
+        "is_active": true
+      },
+      {
+        "name": "Qualys VMDR",
+        "type": "Vulnerability Scanner",
+        "connection_string": "https://qualysapi.qualys.com",
+        "authentication": "BASIC",
+        "username": "#{QUALYS_USERNAME}#",
+        "password": "#{QUALYS_PASSWORD}#",
+        "scan_frequency_hours": 24,
+        "is_active": true
+      },
+      {
+        "name": "Rapid7 InsightVM",
+        "type": "Vulnerability Scanner",
+        "connection_string": "https://insightvm.corp.local:3780",
+        "authentication": "API_KEY",
+        "api_key_variable": "#{RAPID7_API_KEY}#",
+        "scan_frequency_hours": 24,
+        "is_active": true
+      }
+    ],
+    "network_security": [
+      {
+        "name": "Palo Alto Firewall",
+        "type": "Firewall",
+        "connection_string": "https://firewall.corp.local/api",
+        "authentication": "API_KEY",
+        "api_key_variable": "#{PALO_ALTO_API_KEY}#",
+        "log_types": ["traffic", "threat", "system"],
+        "is_active": true
+      },
+      {
+        "name": "Cisco ASA",
+        "type": "Firewall",
+        "connection_string": "syslog://syslog.corp.local:514",
+        "authentication": "NONE",
+        "log_types": ["traffic", "security"],
+        "is_active": true
+      }
+    ],
+    "endpoint_security": [
+      {
+        "name": "CrowdStrike Falcon",
+        "type": "EDR",
+        "connection_string": "https://api.crowdstrike.com",
+        "authentication": "OAUTH2",
+        "client_id": "#{CROWDSTRIKE_CLIENT_ID}#",
+        "client_secret": "#{CROWDSTRIKE_CLIENT_SECRET}#",
+        "data_types": ["detections", "incidents", "behaviors"],
+        "is_active": true
+      },
+      {
+        "name": "Microsoft Defender",
+        "type": "EDR",
+        "connection_string": "https://api.securitycenter.microsoft.com",
+        "authentication": "AZURE_AD",
+        "tenant_id": "#{AZURE_TENANT_ID}#",
+        "client_id": "#{DEFENDER_CLIENT_ID}#",
+        "client_secret": "#{DEFENDER_CLIENT_SECRET}#",
+        "data_types": ["alerts", "incidents", "machines"],
+        "is_active": true
+      }
+    ]
+  },
+  "processing_settings": {
+    "batch_processing": {
+      "default_batch_size": 50000,
+      "max_batch_size": 100000,
+      "timeout_minutes": 120,
+      "retry_attempts": 3,
+      "retry_delay_seconds": 60
+    },
+    "real_time_processing": {
+      "enable_real_time": true,
+      "queue_size": 10000,
+      "processing_threads": 4,
+      "alert_threshold_seconds": 300
+    },
+    "data_retention": {
+      "raw_events_days": 90,
+      "processed_events_days": 2555,
+      "threat_intelligence_days": 365,
+      "vulnerability_data_days": 1095,
+      "incident_data_years": 7
+    },
+    "quality_checks": {
+      "enable_data_validation": true,
+      "max_error_rate_percent": 5.0,
+      "quarantine_invalid_data": true,
+      "notification_threshold": 1000
+    }
+  },
+  "alerting": {
+    "email_notifications": {
+      "smtp_server": "smtp.corp.local",
+      "smtp_port": 587,
+      "use_ssl": true,
+      "username": "#{SMTP_USERNAME}#",
+      "password": "#{SMTP_PASSWORD}#",
+      "from_address": "security-alerts@corp.local",
+      "security_team": ["security-team@corp.local"],
+      "management": ["ciso@corp.local", "it-director@corp.local"]
+    },
+    "webhook_notifications": {
+      "slack_webhook": "#{SLACK_WEBHOOK_URL}#",
+      "teams_webhook": "#{TEAMS_WEBHOOK_URL}#",
+      "custom_webhook": "#{CUSTOM_WEBHOOK_URL}#"
+    },
+    "alert_rules": [
+      {
+        "name": "Critical Threat Match",
+        "condition": "ThreatScore >= 90 AND Severity = 'Critical'",
+        "notification_channels": ["email", "slack"],
+        "escalation_minutes": 15
+      },
+      {
+        "name": "High Volume Security Events",
+        "condition": "EventCount > 10000 per hour",
+        "notification_channels": ["email"],
+        "escalation_minutes": 30
+      },
+      {
+        "name": "ETL Process Failure",
+        "condition": "PackageStatus = 'Failed'",
+        "notification_channels": ["email", "teams"],
+        "escalation_minutes": 5
+      }
+    ]
+  }
+}

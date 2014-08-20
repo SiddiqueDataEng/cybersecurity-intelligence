@@ -1,0 +1,16 @@
+AssetID,SourceSystem,AssetName,AssetType,IPAddress,MACAddress,HostName,OperatingSystem,OSVersion,Department,Owner,Location,Criticality,BusinessFunction,LastSeen,IsActive,LoadDate
+AST001,CMDB,Domain Controller 01,Server,10.1.1.10,00:50:56:C0:00:01,DC01.corp.local,Windows Server 2019,10.0.17763,IT,John Smith,Data Center A,Critical,Authentication,2026-01-30,1,2026-01-30
+AST002,CMDB,Exchange Server 01,Server,10.1.1.20,00:50:56:C0:00:02,EX01.corp.local,Windows Server 2019,10.0.17763,IT,Jane Doe,Data Center A,High,Email,2026-01-30,1,2026-01-30
+AST003,CMDB,SQL Server 01,Server,10.1.2.10,00:50:56:C0:00:03,SQL01.corp.local,Windows Server 2019,10.0.17763,IT,Bob Wilson,Data Center B,Critical,Database,2026-01-30,1,2026-01-30
+AST004,CMDB,Web Server 01,Server,10.1.3.10,00:50:56:C0:00:04,WEB01.corp.local,Ubuntu Server 20.04,20.04.3,IT,Alice Johnson,DMZ,High,Web Services,2026-01-30,1,2026-01-30
+AST005,CMDB,File Server 01,Server,10.1.1.30,00:50:56:C0:00:05,FS01.corp.local,Windows Server 2019,10.0.17763,IT,Mike Davis,Data Center A,Medium,File Storage,2026-01-30,1,2026-01-30
+AST006,CMDB,CEO Workstation,Workstation,10.2.1.100,00:50:56:C0:00:06,CEO-WS01,Windows 11 Pro,22H2,Executive,CEO Office,Office Floor 10,High,Executive Operations,2026-01-30,1,2026-01-30
+AST007,CMDB,HR Workstation 01,Workstation,10.2.2.101,00:50:56:C0:00:07,HR-WS01,Windows 11 Pro,22H2,Human Resources,Sarah Miller,Office Floor 5,Medium,HR Operations,2026-01-30,1,2026-01-30
+AST008,CMDB,Finance Workstation 01,Workstation,10.2.3.102,00:50:56:C0:00:08,FIN-WS01,Windows 11 Pro,22H2,Finance,Tom Anderson,Office Floor 8,High,Financial Operations,2026-01-30,1,2026-01-30
+AST009,CMDB,Dev Workstation 01,Workstation,10.2.4.103,00:50:56:C0:00:09,DEV-WS01,macOS Monterey,12.6,Engineering,Lisa Chen,Office Floor 3,Medium,Software Development,2026-01-30,1,2026-01-30
+AST010,CMDB,Marketing Laptop 01,Laptop,10.2.5.104,00:50:56:C0:00:10,MKT-LT01,Windows 11 Pro,22H2,Marketing,David Brown,Remote,Low,Marketing Operations,2026-01-30,1,2026-01-30
+AST011,CMDB,Core Switch 01,Network Device,10.1.0.1,00:50:56:C0:00:11,SW-CORE-01,Cisco IOS,15.2,IT,Network Team,Data Center A,Critical,Network Infrastructure,2026-01-30,1,2026-01-30
+AST012,CMDB,Firewall 01,Security Device,10.1.0.2,00:50:56:C0:00:12,FW-EDGE-01,Palo Alto PAN-OS,10.1,IT,Security Team,DMZ,Critical,Network Security,2026-01-30,1,2026-01-30
+AST013,CMDB,Wireless Controller,Network Device,10.1.0.3,00:50:56:C0:00:13,WLC-01,Cisco WLC,8.10,IT,Network Team,Data Center A,High,Wireless Infrastructure,2026-01-30,1,2026-01-30
+AST014,CMDB,Security Camera 01,IoT Device,10.3.1.50,00:50:56:C0:00:14,CAM-01,Embedded Linux,4.19,Security,Security Team,Lobby,Low,Physical Security,2026-01-30,1,2026-01-30
+AST015,CMDB,Printer Finance 01,Printer,10.2.3.200,00:50:56:C0:00:15,PRT-FIN-01,Embedded OS,1.0,Finance,Office Manager,Office Floor 8,Low,Document Services,2026-01-30,1,2026-01-30
